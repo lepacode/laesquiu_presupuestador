@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos/estilos.css">
+    <title>Presupuestador Salón de Eventos - Tucumán</title>
+</head>
+
+<body>
+
+    <main class="app__contenedor">
+
+        <header>
+            <h1 class="header__titulo">Salón de Eventos</h1>
+            <p class="header__subtitulo">Calculadora de Presupuesto Automática</p>
+        </header>
+
+        <!-- Formulario Inicial -->
+        <section class="datos__seccion">
+            <div class="datos__grupo">
+                <label class="datos__label">Nombre del Cliente</label>
+                <input type="text" id="inputNombre" class="datos__input" placeholder="Ej: Juan Pérez">
+            </div>
+
+            <div class="datos__grupo">
+                <label class="datos__label">Tipo de Evento</label>
+                <select id="selectEvento" class="datos__select">
+                    <option value="" disabled selected>Seleccione una opción</option>
+                    <option value="15 años">15 años</option>
+                    <option value="18 años">18 años</option>
+                    <option value="Casamiento">Casamiento</option>
+                    <option value="Egresados">Egresados</option>
+                    <option id="opcionOtro" value="Otro">Otro</option>
+                </select>
+
+                <!-- Input dinámico para "Otro" -->
+                <div id="otroContenedor" class="otro__contenedor">
+                    <input type="text" id="inputOtroEvento" class="datos__input" placeholder="Especifique el evento...">
+                    <div class="otro__acciones">
+                        <button type="button" class="btn__secundario" onclick="cancelarOtro()">Cancelar</button>
+                        <button type="button" class="btn__primario-sm" onclick="aceptarOtro()">Aceptar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="datos__grupo">
+                <label class="datos__label">Fecha del Evento</label>
+                <input type="date" id="inputFecha" class="datos__input">
+            </div>
+
+            <div class="datos__grupo">
+                <label class="datos__label">Cantidad de Personas (*)</label>
+                <input type="number" id="inputPersonas" class="datos__input" placeholder="Mínimo 1" min="1">
+            </div>
+
+            <div class="gastos__fijos">
+                <h4 class="gastos__titulo">Servicios Base Incluidos</h4>
+                <ul class="gastos__lista">
+                    <li class="gastos__item"><span>Alquiler del Salón</span> <span>Incluido</span></li>
+                    <li class="gastos__item"><span>Sistema de Iluminación</span> <span>Incluido</span></li>
+                    <li class="gastos__item"><span>Grupo Electrógeno</span> <span>Incluido</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Listado de Categorías e Ítems -->
+        <section id="listaItems" class="servicios__lista"></section>
+
+        <!-- Resultados Finales -->
+        <section class="resultados__panel">
+            <div class="resultados__fila">
+                <span class="resultados__label">Total por Persona</span>
+                <span id="totalPersona" class="resultados__valor">$0</span>
+            </div>
+            <div class="resultados__fila" style="border-top: 1px solid #3a4450; padding-top: 10px;">
+                <span class="resultados__label" style="font-size: 1rem;">Total General</span>
+                <span id="totalGeneral" class="resultados__valor resultados__valor--grande">$0</span>
+            </div>
+            <p id="mensajeError" class="resultados__error">Por favor ingrese una cantidad válida de personas.</p>
+
+            <button class="boton__accion boton__secundario" onclick="descargarPDF()">Descargar PDF</button>
+            <button class="boton__accion" onclick="abrirModalWhatsApp()">Enviar presupuesto</button>
+        </section>
+
+    </main>
+
+    <!-- MODAL WHATSAPP -->
+    <div id="modalWhatsapp" class="modal__overlay">
+        <div class="modal__contenido">
+            <h3 class="modal__titulo">Enviar a Cliente</h3>
+            <p class="modal__texto">Ingrese el número de celular del cliente para enviarle el presupuesto.</p>
+
+            <div class="modal__input-wrapper">
+                <span class="modal__flag">🇦🇷</span>
+                <span class="modal__prefix">+54</span>
+                <input type="number" id="inputTelefonoCliente" class="modal__input" placeholder="Ej: 3815411429">
+            </div>
+
+            <div class="modal__acciones">
+                <button class="btn__modal-cancelar" onclick="cerrarModalWhatsApp()">Cancelar</button>
+                <button class="btn__modal-enviar" onclick="confirmarEnvioWhatsApp()">Enviar WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/pdf.js"></script>
+</body>
+
+</html>
